@@ -49,14 +49,20 @@ export default function App() {
   // Initial load.
   useEffect(() => {
     let active = true;
-    Promise.all([api.getConfig(), api.getRuntime(), api.getHistory()])
-      .then(([loadedConfig, loadedRuntime, loadedHistory]) => {
+    Promise.all([api.getConfig(), api.getRuntime(), api.getHistory(), api.getPermissions()])
+      .then(([loadedConfig, loadedRuntime, loadedHistory, permissions]) => {
         if (!active) return;
         setConfig(loadedConfig);
         setRuntime(loadedRuntime);
         setHistory(loadedHistory);
         setDraftStyle(loadedConfig.style);
-        setPage(pendingPage.current ?? (loadedConfig.onboardingComplete ? "settings" : "permissions"));
+        const needsPermissions =
+          permissions.microphone !== "granted" ||
+          (loadedRuntime.platform === "macos" && permissions.accessibility !== "granted");
+        setPage(
+          pendingPage.current ??
+            (!loadedConfig.onboardingComplete || needsPermissions ? "permissions" : "settings"),
+        );
         setBooted(true);
       })
       .catch((error) => {

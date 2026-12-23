@@ -94,9 +94,16 @@ pub fn request_microphone() -> String {
 pub fn open_microphone_settings() {
     #[cfg(target_os = "macos")]
     {
-        let _ = std::process::Command::new("open")
-            .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")
-            .spawn();
+        let opened = std::process::Command::new("open")
+            .arg("x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Microphone")
+            .status()
+            .map(|status| status.success())
+            .unwrap_or(false);
+        if !opened {
+            let _ = std::process::Command::new("open")
+                .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Microphone")
+                .spawn();
+        }
     }
     #[cfg(target_os = "windows")]
     {

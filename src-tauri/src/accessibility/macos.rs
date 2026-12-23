@@ -292,6 +292,15 @@ pub fn request_accessibility() -> String {
     }
 
     // Open the exact Privacy pane so the user can flip the switch.
-    let _ = handy_keys::open_accessibility_settings();
+    let opened = std::process::Command::new("open")
+        .arg("x-apple.systempreferences:com.apple.settings.PrivacySecurity.extension?Privacy_Accessibility")
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false);
+    if !opened {
+        let _ = std::process::Command::new("open")
+            .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+            .spawn();
+    }
     "denied".to_string()
 }

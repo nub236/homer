@@ -38,7 +38,7 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
       // Clear old "come back here" hints as soon as the permission is on.
       if (next.microphone === "granted") {
         setError((prev) =>
-          prev && prev.startsWith("Microphone access is off") ? null : prev,
+          prev && prev.startsWith("Microphone is off") ? null : prev,
         );
       }
       if (next.accessibility === "granted") {
@@ -138,7 +138,7 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
       if (result === "granted") {
         setInfo("Microphone is allowed.");
       } else if (result === "denied") {
-        setError("Microphone access is off. Turn it on in System Settings, then come back here.");
+        setError("Microphone is off. Open Settings to allow it.");
       } else {
         setInfo("Microphone access will be checked again when you start dictating.");
       }

@@ -322,7 +322,10 @@ pub fn run() {
 
             let config_dir = app.path().app_config_dir()?;
             let config = Config::load(&config_dir);
-            let show_on_launch = !config.onboarding_complete;
+            let permission_status = permissions::check();
+            let needs_permissions = permission_status.microphone != "granted"
+                || (cfg!(target_os = "macos") && permission_status.accessibility != "granted");
+            let show_on_launch = !config.onboarding_complete || needs_permissions;
             let initial_hotkey = config.hotkey.clone();
 
             let state = AppState {
