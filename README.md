@@ -25,7 +25,7 @@ Homer uses Speechify Homer, Speechify's dictation model. Read the blog post to l
 
 - macOS 11+ or Windows 10+.
 - A Speechify API key. Create one at https://platform.speechify.ai/ and enter it during setup.
-- On macOS: Microphone and Accessibility permissions. The setup screens help you grant both. The app is not notarized, so macOS may block it the first time. Right-click the app and choose Open, then grant the permissions.
+- On macOS: Microphone and Accessibility permissions. The setup screens help you grant both. The app is not notarized, so macOS may block it the first time. Go to System Settings -> Privacy and Security -> Security and click Open Anyway.
 
 The API key is stored in a private file named `api_key` in the app's settings folder: `~/Library/Application Support/com.homer.desktop` on macOS and `%APPDATA%\com.homer.desktop` on Windows. Homer talks only to the Speechify dictation API.
 
