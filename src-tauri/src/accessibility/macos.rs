@@ -154,6 +154,95 @@ pub fn read_context() -> CursorContext {
     context
 }
 
+/// Google Docs draws its editor on a canvas. The insert works there, but the
+/// value cannot be read back, so never fall back to pasting in that app.
+fn is_google_docs() -> bool {
+    let Some(system) = system_wide() else {
+        return false;
+    };
+    let Some(app) = AxElement::from_attr(system.raw(), kAXFocusedApplicationAttribute) else {
+        return false;
+    };
+    let Some(window) = AxElement::from_attr(app.raw(), kAXFocusedWindowAttribute) else {
+        return false;
+    };
+    window
+        .string_attr(kAXTitleAttribute)
+        .map(|title| title.to_lowercase().contains("google docs"))
+        .unwrap_or(false)
+}
+
+/// Inserts text into the focused app with the Accessibility API. Returns false
+/// if the focused app is Homer or does not accept the insertion.
+pub fn insert_text(text: &str) -> bool {
+    if text.is_empty() {
+        return false;
+    }
+    let Some(system) = system_wide() else {
+        return false;
+    };
+    let Some(element) = AxElement::from_attr(system.raw(), kAXFocusedUIElementAttribute) else {
+        return false;
+    };
+    unsafe {
+        AXUIElementSetMessagingTimeout(element.raw(), MESSAGING_TIMEOUT_SECONDS);
+    }
+
+    let mut pid: pid_t = 0;
+    if unsafe { AXUIElementGetPid(element.raw(), &mut pid) } == kAXErrorSuccess
+        && pid == std::process::id() as pid_t
+    {
+        return false;
+    }
+
+    let attribute = CFString::from(kAXSelectedTextAttribute);
+    let mut settable: u8 = 0;
+    let check = unsafe {
+        AXUIElementIsAttributeSettable(
+            element.raw(),
+            attribute.as_concrete_TypeRef(),
+            &mut settable,
+        )
+    };
+    if check != kAXErrorSuccess || settable == 0 {
+        return false;
+    }
+
+    let before = element.string_attr(kAXValueAttribute);
+    let value = CFString::new(text);
+    let error = unsafe {
+        AXUIElementSetAttributeValue(
+            element.raw(),
+            attribute.as_concrete_TypeRef(),
+            value.as_CFTypeRef(),
+        )
+    };
+    if error != kAXErrorSuccess {
+        return false;
+    }
+
+    // Confirm the text really changed. Some apps report success but ignore
+    // the request (for example terminals), so the caller must fall back.
+    // Give web apps time to update the value first, or a slow update would
+    // trigger the clipboard fallback and insert the same text twice.
+    if is_google_docs() {
+        return true;
+    }
+    // No readable value to compare. Trust the successful insert so apps that
+    // report success and insert text (canvas editors) do not get pasted twice.
+    let Some(before) = before else {
+        return true;
+    };
+    for _ in 0..10 {
+        std::thread::sleep(std::time::Duration::from_millis(30));
+        match element.string_attr(kAXValueAttribute) {
+            Some(after) if after != before => return true,
+            _ => {}
+        }
+    }
+    false
+}
+
 /// Asks macOS to show the Accessibility permission prompt for this app.
 /// Returns "granted" or "denied".
 pub fn request_accessibility() -> String {

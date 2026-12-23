@@ -50,7 +50,7 @@ export default function SettingsHub({
     },
     {
       page: "account",
-      icon: "key",
+      icon: "wand",
       title: "Model",
       meta: styleLabel(config.style),
     },

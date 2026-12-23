@@ -5,6 +5,7 @@ export type IconName =
   | "accessibility"
   | "keyboard"
   | "key"
+  | "wand"
   | "book"
   | "arrows"
   | "clock"
@@ -52,6 +53,18 @@ const PATHS: Record<IconName, ReactNode> = {
       <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4" />
       <path d="m21 2-9.6 9.6" />
       <circle cx="7.5" cy="15.5" r="5.5" />
+    </>
+  ),
+  wand: (
+    <>
+      <path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72Z" />
+      <path d="m14 7 3 3" />
+      <path d="M5 6v4" />
+      <path d="M19 14v4" />
+      <path d="M10 2v2" />
+      <path d="M7 8H3" />
+      <path d="M21 16h-4" />
+      <path d="M11 3H9" />
     </>
   ),
   book: (

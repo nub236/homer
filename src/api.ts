@@ -19,6 +19,7 @@ export const api = {
   getRuntime: () => invoke<RuntimeInfo>("get_runtime"),
   saveAccount: (apiKey: string | null, style: Style) =>
     invoke<PublicConfig>("save_account", { apiKey, style }),
+  getApiKey: () => invoke<string | null>("get_api_key"),
   saveDictionary: (terms: string[]) => invoke<PublicConfig>("save_dictionary", { terms }),
   saveMappings: (mappings: Mapping[]) => invoke<PublicConfig>("save_mappings", { mappings }),
   finishSetup: () => invoke<PublicConfig>("finish_setup"),

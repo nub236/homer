@@ -3,6 +3,7 @@
 //! On macOS, this uses the Accessibility API (AXUIElement) to read the focused
 //! text field, find the selection, and insert text at the cursor. If an app
 //! does not support AX insertion, Homer falls back to clipboard paste.
+//! That fallback keeps the user's clipboard history clean in most apps.
 //! Other platforms use clipboard paste.
 
 use arboard::Clipboard;
@@ -50,9 +51,18 @@ pub fn clipboard_only_notice() -> String {
     }
 }
 
-/// Inserts text with the clipboard and a paste shortcut, then restores the
-/// clipboard. No Accessibility insertion is attempted.
+/// Inserts text directly on macOS with the Accessibility API. If that fails,
+/// falls back to the clipboard and a paste shortcut, then restores the clipboard.
 pub fn insert_text(text: &str) -> InsertOutcome {
+    #[cfg(target_os = "macos")]
+    {
+        if macos::insert_text(text) {
+            return InsertOutcome {
+                inserted: true,
+                notice: None,
+            };
+        }
+    }
     clipboard_and_paste(text)
 }
 

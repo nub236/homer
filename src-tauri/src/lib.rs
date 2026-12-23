@@ -141,6 +141,15 @@ fn save_mappings(app: AppHandle, mappings: Vec<Mapping>) -> Result<PublicConfig,
 }
 
 #[tauri::command]
+async fn get_api_key(app: AppHandle) -> Option<String> {
+    let dir = app.state::<AppState>().config_dir.clone();
+    tauri::async_runtime::spawn_blocking(move || secrets::get_api_key(&dir))
+        .await
+        .ok()
+        .flatten()
+}
+
+#[tauri::command]
 async fn finish_setup(app: AppHandle) -> Result<PublicConfig, String> {
     let dir = app.state::<AppState>().config_dir.clone();
     let has_key = tauri::async_runtime::spawn_blocking(move || {
@@ -283,6 +292,7 @@ pub fn run() {
             get_config,
             get_runtime,
             save_account,
+            get_api_key,
             save_dictionary,
             save_mappings,
             finish_setup,

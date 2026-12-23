@@ -168,6 +168,18 @@ export default function App() {
     }
   }
 
+  async function toggleShowKey() {
+    if (!showKey && draftKey === "" && config?.hasApiKey) {
+      try {
+        const savedKey = await api.getApiKey();
+        if (savedKey) setDraftKey(savedKey);
+      } catch {
+        // Leave the field blank if the key cannot be read.
+      }
+    }
+    setShowKey((visible) => !visible);
+  }
+
   async function finishOnboarding() {
     setActionBusy(true);
     setActionError(null);
@@ -242,7 +254,7 @@ export default function App() {
           hasApiKey={config.hasApiKey}
           keyStorage={config.keyStorage}
           showKey={showKey}
-          onToggleShowKey={() => setShowKey((visible) => !visible)}
+          onToggleShowKey={() => void toggleShowKey()}
           busy={actionBusy}
         />
       );
