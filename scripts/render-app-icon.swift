@@ -77,19 +77,19 @@ let amber = color(0.98, 0.66, 0.04)
 
 // Vertical bar.
 fillSolidRounded(
-    CGRect(x: 739, y: 280, width: 42, height: 464),
+    CGRect(x: 739, y: 284, width: 42, height: 456),
     radius: 21,
     color: amber
 )
 // Top cap.
 fillSolidRounded(
-    CGRect(x: 708, y: 252, width: 104, height: 42),
+    CGRect(x: 708, y: 256, width: 104, height: 42),
     radius: 21,
     color: amber
 )
 // Bottom cap.
 fillSolidRounded(
-    CGRect(x: 708, y: 730, width: 104, height: 42),
+    CGRect(x: 708, y: 726, width: 104, height: 42),
     radius: 21,
     color: amber
 )

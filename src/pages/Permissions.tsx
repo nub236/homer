@@ -41,11 +41,6 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
           prev && prev.startsWith("Microphone is off") ? null : prev,
         );
       }
-      if (next.accessibility === "granted") {
-        setInfo((prev) =>
-          prev === "Turn on Homer in System Settings, then come back here." ? null : prev,
-        );
-      }
       if (next.microphone === "granted" && next.accessibility === "granted") {
         setHotkeyError(null);
       }
@@ -136,7 +131,7 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
       const result = await api.requestMicrophonePermission();
       await refreshPermissions();
       if (result === "granted") {
-        setInfo("Microphone is allowed.");
+        setInfo(null);
       } else if (result === "denied") {
         setError("Microphone is off. Open Settings to allow it.");
       } else {
@@ -154,13 +149,8 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
     setError(null);
     setBusy("access");
     try {
-      const result = await api.requestAccessibilityPermission();
+      await api.requestAccessibilityPermission();
       await refreshPermissions();
-      if (result === "granted") {
-        setInfo("Accessibility is allowed.");
-      } else {
-        setInfo("Turn on Homer in System Settings, then come back here.");
-      }
     } catch (accessError) {
       setError(errorText(accessError));
     } finally {
@@ -256,7 +246,7 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
             disabled={busy !== null}
             onClick={() => void openAccessibility()}
           >
-            {busy === "access" ? "Waiting…" : "Open Settings"}
+            {busy === "access" ? "Waiting…" : "Allow"}
           </Button>
         )}
       </div>
@@ -297,9 +287,6 @@ export default function Permissions({ hotkey, platform, setConfig }: Permissions
 
       {info && <Notice kind="info" text={info} />}
       {error && <Notice kind="error" text={error} />}
-      {!error && isMac && accessState !== "granted" && (
-        <Notice kind="warning" text="Allow Accessibility above to use the shortcut." />
-      )}
       {!error && isMac && accessState === "granted" && hotkeyError && (
         <Notice
           kind="warning"

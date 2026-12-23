@@ -346,9 +346,6 @@ pub fn run() {
 
             tray::create(app)?;
 
-            // Watch for Escape only while a dictation is running.
-            escape::start(&handle);
-
             pill::create(&handle);
 
             // Register the saved shortcut, falling back to the default if it
