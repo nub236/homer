@@ -1,6 +1,6 @@
 # Homer
 
-A small cross-platform dictation app. Press a shortcut, speak, and Homer writes clean text into the app you are using.
+A small cross-platform dictation app. Press a shortcut, speak, and Homer writes clean text into the app you are in.
 
 Homer uses Speechify Homer, Speechify's dictation model. Read the blog post to learn how the model works: https://speechify.ai/blog/homer
 
