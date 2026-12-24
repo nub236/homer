@@ -359,7 +359,10 @@ async fn run_session_inner(
         }
     };
 
-    let recorder_config = RecorderConfig::speech();
+    let mut recorder_config = RecorderConfig::speech();
+    // Always use the built-in MacBook microphone, not Bluetooth headsets.
+    // A headset mic switches the output to mono while it records.
+    recorder_config.device = built_in_microphone();
     let opened = tokio::task::spawn_blocking(move || {
         Recorder::<CaptureSink>::open_with_failure_handler(recorder_config, failure_handler)
     })
@@ -883,6 +886,19 @@ fn mic_error(error: &handy_recorder::Error) -> String {
         }
         _ => format!("Microphone error: {error}"),
     }
+}
+
+/// Returns the id of the built-in MacBook microphone, or None for the default.
+fn built_in_microphone() -> Option<String> {
+    let devices = handy_recorder::list_input_devices().ok()?;
+    devices
+        .into_iter()
+        .find(|device| {
+            let name = device.name.to_lowercase();
+            (name.contains("macbook") && name.contains("microphone"))
+                || (name.contains("built-in") && name.contains("microphone"))
+        })
+        .map(|device| device.id)
 }
 
 async fn stop_recorder(recorder: Recorder<CaptureSink>) -> Option<String> {
