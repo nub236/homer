@@ -1,23 +1,22 @@
 # Homer
 
-A small cross-platform dictation app. Press a shortcut, speak, and Homer writes clean text into the app you are in.
+Just another generic, AI-generated slop dictation app, using [Speechify Homer](https://speechify.ai/blog/homer).
 
-Homer uses Speechify Homer, Speechify's dictation model. Read the blog post to learn how the model works: https://speechify.ai/blog/homer
+This app is not special, but Speechify's model is, which makes this app useful.
 
-## Why Homer
+## Why Speechify Homer
 
-- **Clean text.** It removes fillers, fixes false starts, and formats text without changing what you said.
-- **Very fast.** You get finished text shortly after you stop speaking, usually in under 100 ms.
-- **Free to try.** You can sign up and use Homer for free with generous free credits.
-- **Private.** Speechify says audio and transcripts are not retained.
+- **Clean text.** It removes fillers, formats lists and emails, and fixes false starts.
+- **Very fast.** Once you stop talking, it's transcribed and inserted almost instantly.
+- **Free to try.** You can sign up and use Homer for free, and get 11 hours per month.
+- **Private.** Speechify says your audio recordings and transcrips are never stored.
 
 ## What it does
 
 - Dictates into any app with a global shortcut (Right Option/Alt by default).
-- Turns speech into finished text: it removes fillers, formats lists and much more.
-- Lets you pick a writing style: formal, casual, or very casual.
-- Uses a dictionary and phrase mappings to get names and terms right.
-- Keeps a local history of your dictations, there when you need it.
+- Lets you pick from three writing styles: formal, casual, or very casual.
+- Uses a dictionary and phrase mappings to get technical vocabulary right.
+- Keeps a local history of your dictations you can copy, select, and delete.
 - Lives in the menu bar. A small overlay shows the audio level while you speak.
 - Press Escape to cancel a dictation. Escape does not exit full-screen video.
 
