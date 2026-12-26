@@ -1,8 +1,6 @@
 # Homer
 
-Just another generic, AI-generated slop dictation app, using [Speechify Homer](https://speechify.ai/blog/homer).
-
-This app is not special, but Speechify's model is, which makes this app useful.
+Simple app I made for [Speechify Homer](https://speechify.ai/blog/homer). For some reason, their desktop app for it is paywalled, even though their website says it is free, and it actually is free on iOS, and the API gives you free credits. So this just uses their API. Beats me why they won't just let you use the app for free, but until they fix that you can use this.
 
 ## Why Speechify Homer
 
@@ -40,11 +38,3 @@ npm run dev
 ```sh
 npm run tauri build
 ```
-
-On macOS, the app is written to `src-tauri/target/release/bundle/macos/Homer.app`.
-
-## Project layout
-
-- `src/` — React UI (setup, settings, history, and the dictation pill).
-- `src-tauri/` — Tauri backend in Rust (dictation, hotkeys, permissions, tray, pill window).
-- `scripts/` — icon and asset generation.
