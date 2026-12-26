@@ -1,6 +1,6 @@
 # Homer
 
-Simple app I made for [Speechify Homer](https://speechify.ai/blog/homer). For some reason, their desktop app for it is paywalled, even though their website says it is free, and it actually is free on iOS, and the API gives you free credits. So this just uses their API. Beats me why they won't just let you use the app for free, but until they fix that you can use this.
+Simple app I made for [Speechify Homer](https://speechify.ai/blog/homer). For some reason, their desktop app for it is paywalled, even though their website says it is free, and it actually is free on iOS, and the API gives you free credits. So this just uses their API.
 
 ## Why Speechify Homer
 
